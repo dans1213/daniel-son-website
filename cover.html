@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Son</title>
+<meta name="description" content="I'm Daniel Son, a senior at Gretchen Whitney High School working on MHD propulsion, free flight, and Connect Key Foundation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7fa; --ink:#333; --black:#000; --line:rgba(0,0,0,.07); --white:#fff;
+  --navy:#14234b; --navy-soft:rgba(20,35,75,.28);
+  --font:"Inter Tight",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:var(--font);font-size:16px;line-height:22.72px;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* header */
+.header{position:sticky;top:0;z-index:20;height:75px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.toportfolio{font-size:14px;color:var(--navy);border-bottom:1.5px solid var(--navy);padding-bottom:2px;white-space:nowrap}
+.toportfolio:hover{opacity:.6}
+.logo{display:flex;align-items:center;gap:12px;width:176px;height:38px;color:var(--black)}
+.logo svg{width:28px;height:28px;flex:none}
+.logo span{font-weight:800;font-size:19px;letter-spacing:.04em;white-space:nowrap}
+.search{margin-left:66px;width:384px;height:38px;border:1px solid rgba(0,0,0,.14);border-radius:50px;display:flex;align-items:center;gap:8px;padding:0 12px;background:transparent}
+.search svg{width:17px;height:17px;flex:none}
+.search input{border:0;outline:0;background:transparent;font:400 14px/20px var(--font);color:var(--ink);width:100%}
+.nav{margin-left:74px;display:flex;gap:24px;align-items:center}
+.nav a{white-space:nowrap;font-size:18px;line-height:27px;color:var(--black);position:relative;display:inline-flex;align-items:center;gap:4px}
+.nav a::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;background:var(--navy);transition:width .25s}
+.nav a:hover::after{width:100%}
+.count{font:500 10px/10px var(--font);color:#fff;background:var(--navy);border-radius:20px;padding:2px 5px}
+
+/* grid lines */
+.pagegrid{position:fixed;inset:0;pointer-events:none;z-index:1;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr)}
+.pagegrid div{border-left:1px solid var(--line)}
+.pagegrid div:last-child{border-right:1px solid var(--line)}
+
+/* hero */
+.hero{position:relative;z-index:2;margin:0 17px;min-height:760px;border-bottom:1px solid var(--line);padding:52px 24px 24px;
+  background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:3px 3px}
+.hero-top{display:flex;justify-content:flex-end;gap:12px;height:58px;flex-wrap:wrap}
+.pill{min-width:232px;height:58px;background:var(--white);border:1.5px solid var(--navy);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 18px;font-size:14px;line-height:1.2;color:var(--navy);position:relative;overflow:hidden;transition:color .3s}
+.pill b{display:block;font-weight:600;font-size:15.5px;letter-spacing:.2px}
+.pill em{display:block;font-style:normal;font-size:10.5px;letter-spacing:.85px;text-transform:uppercase;opacity:.6;margin-top:3px}
+.pill svg{stroke:var(--navy);transition:stroke .3s}
+.pill:hover em{opacity:.85}
+.pill svg{width:16px;height:16px}
+.fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--navy);transition:width .3s;z-index:0}
+.pill:hover .fill,.btn:hover .fill,.card:hover .fill{width:100%}
+.pill>*:not(.fill),.btn>*:not(.fill),.card>*:not(.fill){position:relative;z-index:1}
+.pill:hover,.btn:hover,.card:hover{color:#fff}
+.btn:hover svg,.pill:hover svg{stroke:#fff}
+
+.stage{position:relative;height:585px}
+#sphere{position:absolute;left:50%;top:0;width:585px;height:585px;transform:translateX(-50%)}
+.sq{position:absolute;width:12px;height:12px;background:var(--black)}
+.sq.tl{left:calc(50% - 231px);top:163px}.sq.tr{left:calc(50% + 215px);top:163px}
+.sq.bl{left:calc(50% - 231px);top:409px}.sq.br{left:calc(50% + 215px);top:409px}
+.conn{position:absolute;width:200px;height:65px;fill:none;stroke:rgba(0,0,0,.12);stroke-width:1}
+.conn.tl{left:calc(50% - 425px);top:104px}.conn.tr{left:calc(50% + 221px);top:104px;transform:scaleX(-1)}
+.conn.bl{left:calc(50% - 425px);top:415px;transform:scaleY(-1)}.conn.br{left:calc(50% + 221px);top:415px;transform:scale(-1,-1)}
+.callout{position:absolute;width:300px}
+.callout.tl{left:73px;top:83px}.callout.bl{left:73px;top:459px}
+.callout.tr{left:calc(50% + 421px);top:83px;width:300px}.callout.br{left:calc(50% + 421px);top:459px;width:300px}
+.btn{width:100%;min-width:0;height:60px;background:var(--white);border:1.5px solid var(--navy);display:flex;align-items:center;gap:15px;padding:0 20px;font-size:14px;line-height:1.2;color:var(--navy);position:relative;overflow:hidden;transition:color .3s;box-shadow:0 1px 2px rgba(20,35,75,.06)}
+.btn svg{width:19px;height:19px;fill:none;stroke:var(--navy);stroke-width:1.5;flex:none;transition:stroke .3s}
+.callout p{font-size:14px;line-height:1.62;color:#313131;padding-top:16px;max-width:310px}
+.btn span:last-child{font-weight:600;font-size:16.5px;letter-spacing:.2px}
+.btn::after{content:"\2192";margin-left:auto;font-size:17px;opacity:.5}
+.btn:hover::after{opacity:1}
+.alsoline{max-width:720px}
+.alsoline p{font-size:13.5px;line-height:1.75;color:#5c6270}
+.alsoline p+p{margin-top:8px}
+.alsoline a{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
+.alsoline a:hover{opacity:.6}
+
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;margin-top:42px;height:122px}
+.slogan{font-size:28px;line-height:33px;color:#222;letter-spacing:-.01em}
+.slogan small{display:block;font-size:16px;line-height:23px;color:var(--ink);letter-spacing:0}
+.writing{width:717px}
+.writing-head{display:flex;justify-content:space-between;align-items:center;height:23px;margin-bottom:16px}
+.writing-title{display:flex;align-items:center;gap:16px;font-size:14px;text-transform:uppercase}
+.writing-title svg{width:16px;height:16px}
+.socials{display:flex;gap:16px;font-size:12px;line-height:12px;color:rgba(89,89,89,.86)}
+.socials a{text-decoration:underline}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);height:69px}
+.card{background:var(--white);border-left:1px solid var(--line);padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;line-height:15px;color:var(--black);position:relative;overflow:hidden}
+.card em{font-style:normal;font-size:10px;color:#888;white-space:nowrap;align-self:flex-end}
+.card:hover em{color:#dfe5f2}
+
+/* footer */
+.footer{position:relative;z-index:2;padding:64px 24px 24px}
+.foot-top{display:grid;grid-template-columns:724px 348px 1fr;min-height:288px}
+.foot-mark svg{width:48px;height:48px;color:var(--black)}
+.foot-big a{display:block;font-size:24px;line-height:32px;margin-bottom:4px;width:max-content}
+.foot-small a{display:block;font-size:16px;line-height:22px;margin-bottom:4px;width:max-content}
+.foot-small .gap{height:28px}
+.footer a:hover{color:var(--navy)}
+.foot-mid{display:grid;grid-template-columns:376px 348px 348px 1fr;margin-top:60px;padding-bottom:28px;border-bottom:1px solid rgba(0,0,0,.12)}
+.addr p{font-size:16px;line-height:26.08px}
+.addr p+p{margin-top:16px}
+.fine{font-size:11px;line-height:14px;max-width:292px;text-align:justify}
+.fine+.fine{margin-top:14px}
+.news label{display:block;font-size:16px;margin-bottom:6px;color:var(--ink)}
+.news input,.news select{height:38px;border:1px solid rgba(0,0,0,.18);border-radius:4px;background:#fff;font:400 14px var(--font);padding:0 12px;color:var(--ink)}
+.news input{width:292px;display:block;margin-bottom:12px}
+.news select{width:146px}
+.news button{height:41px;padding:0 15px;margin-left:12px;border:0;border-radius:4px;background:var(--navy);color:#fff;font:500 16px var(--font);cursor:pointer}
+.news button:hover{background:#0c1736}
+.foot-bottom{display:grid;grid-template-columns:376px 696px 1fr;align-items:center;padding-top:24px}
+.foot-bottom .made{font-size:17.4px;line-height:32px}
+.foot-bottom .rights{font-size:14px}
+.foot-bottom .year{font-size:17.7px}
+
+@media (max-width:1100px){
+  .search{display:none}.nav{margin-left:auto;gap:14px}.nav a{font-size:15px}
+  .hero{height:auto;padding-bottom:24px}
+  .stage{height:auto;display:flex;flex-direction:column;gap:20px}
+  #sphere{position:relative;left:auto;transform:none;width:min(100%,420px);height:auto;aspect-ratio:1;margin:0 auto;order:-1}
+  .sq,.conn{display:none}
+  .callout,.callout.tr,.callout.br,.callout.tl,.callout.bl{position:static;width:100%}
+  .hero-bottom{flex-direction:column;align-items:flex-start;gap:24px;height:auto}
+  .writing{width:100%}.cards{grid-template-columns:1fr;height:auto}.card{min-height:60px;border-top:1px solid var(--line)}
+  .foot-top,.foot-mid,.foot-bottom{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:980px){.hero-top{justify-content:stretch;height:auto;margin-bottom:8px}.pill{flex:1;min-width:0}}
+@media (max-width:640px){.nav a:nth-child(n+4){display:none}.socials{display:none}.hero-top{flex-direction:column;gap:8px}.pill{width:100%;flex:none}}
+.glance p{font-size:14px;line-height:22px}.glance .glance-title{font-size:16px;margin-bottom:6px}
+.btn{display:flex}
+
+/* Four doors. Each whole block is the link. */
+.callout{display:block;background:#fff;border:1.5px solid var(--line);border-radius:10px;
+  padding:18px 18px 16px;text-decoration:none;color:inherit;cursor:pointer;
+  box-shadow:0 1px 2px rgba(20,35,75,.05);transition:border-color .2s,box-shadow .2s,transform .2s}
+.callout:hover{border-color:var(--navy);transform:translateY(-3px);
+  box-shadow:0 10px 30px rgba(20,35,75,.16)}
+.btn{width:100%;height:54px;background:var(--navy);border:0;border-radius:7px;
+  display:flex;align-items:center;gap:13px;padding:0 16px;color:#fff;position:relative;overflow:hidden}
+.btn svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.6;flex:none}
+.btn span:last-child{font-weight:600;font-size:16.5px;letter-spacing:.2px;line-height:1.15}
+.btn::after{content:"\2192";margin-left:auto;font-size:19px;transition:transform .2s}
+.callout:hover .btn::after{transform:translateX(5px)}
+.callout p{font-size:14px;line-height:1.62;color:#3b4253;padding-top:14px;max-width:none}
+.go{display:block;margin-top:13px;font-size:12px;letter-spacing:1.3px;text-transform:uppercase;
+  color:var(--navy);opacity:.55;transition:opacity .2s}
+.go b{font-weight:600}
+.callout:hover .go{opacity:1}
+
+.stage{display:grid;grid-template-columns:330px minmax(0,1fr) 330px;gap:34px;
+  align-items:center;height:auto;min-height:0;margin-bottom:8px}
+.col{display:flex;flex-direction:column;gap:46px}
+.orb{display:flex;align-items:center;justify-content:center;min-width:0}
+#sphere{position:static;left:auto;top:auto;transform:none;width:100%;max-width:560px;height:auto;aspect-ratio:1}
+.sq,.conn{display:none}
+.callout,.callout.tl,.callout.tr,.callout.bl,.callout.br{position:static;width:auto;left:auto;top:auto}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;
+  margin-top:30px;height:auto}
+@media (max-width:1180px){
+  .stage{grid-template-columns:1fr;gap:16px}
+  .orb{order:-1}
+  #sphere{max-width:380px}
+  .col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .hero-bottom{flex-direction:column;align-items:flex-start;gap:22px}
+}
+@media (max-width:760px){ .col{grid-template-columns:1fr} }
+
+.gotoall{text-align:center;margin:34px 0 10px}
+.bigbtn{display:inline-flex;align-items:center;gap:18px;height:66px;padding:0 42px;
+  background:var(--navy);color:#fff;border-radius:8px;font-size:19px;font-weight:600;
+  letter-spacing:.3px;box-shadow:0 6px 22px rgba(20,35,75,.22);
+  transition:transform .2s,box-shadow .2s}
+.bigbtn b{font-weight:400;font-size:22px;transition:transform .2s}
+.bigbtn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(20,35,75,.3);color:#fff}
+.bigbtn:hover b{transform:translateX(6px)}
+.gotoall p{margin-top:12px;font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase;color:#737b8c}
+@media (max-width:760px){ .bigbtn{width:100%;justify-content:center;padding:0 20px;font-size:17px} }
+
+/* Cards carry a photograph, the institution, and one unfinished thought */
+.callout{padding:0;overflow:hidden}
+.callout .shot{display:block;aspect-ratio:16/10;overflow:hidden;background:#e9edf3}
+.callout .shot img{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s ease}
+.callout:hover .shot img{transform:scale(1.045)}
+.callout .chip{display:block;margin:16px 18px 0;font-size:10.5px;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;color:#c2410c}
+.callout .ctitle{display:block;margin:7px 18px 0;font-size:21px;font-weight:600;
+  letter-spacing:-.01em;color:var(--navy);line-height:1.2}
+.callout p{margin:9px 18px 0;padding-top:0;font-size:14px;line-height:1.55;color:#3b4253}
+.callout .go{display:flex;align-items:center;justify-content:space-between;
+  margin:15px 0 0;padding:12px 18px 14px;border-top:1px solid var(--ds-line);
+  font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--navy);opacity:.75}
+.callout .go b{font-size:16px;transition:transform .2s}
+.callout:hover .go{opacity:1}
+.callout:hover .go b{transform:translateX(5px)}
+.stage{grid-template-columns:356px minmax(0,1fr) 356px;gap:18px;align-items:stretch;max-width:1254px;margin:0 auto;overflow:visible}
+.col{gap:18px;justify-content:space-between;overflow:visible}
+#sphere{max-width:520px;opacity:.88}
+.orb{align-self:center;position:relative}
+.orbbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;
+  box-shadow:0 14px 34px rgba(20,35,75,.30)}
+.orbbtn:hover{transform:translate(-50%,-50%) translateY(-2px)}
+@media (max-width:1180px){ .orbbtn{position:static;transform:none} .orb{margin-bottom:10px} }
+@media (max-width:1180px){ .stage{grid-template-columns:1fr} #sphere{max-width:260px} }
+@media (max-width:760px){ #sphere{max-width:150px;opacity:.6} .orb{margin-bottom:-8px} }
+
+/* Hover: the card jumps forward and the footer turns into a filled button */
+.callout{transition:transform .26s cubic-bezier(.2,.9,.3,1), box-shadow .26s ease,
+  border-color .18s ease; transform-origin:center center; will-change:transform}
+.callout:hover,.callout:focus-visible{
+  transform:translateY(-12px) scale(1.06);
+  z-index:9;
+  border-color:var(--navy);
+  box-shadow:0 30px 64px rgba(20,35,75,.30), 0 4px 10px rgba(20,35,75,.12);
+  outline:none}
+.callout .go{transition:background .22s ease, color .22s ease, opacity .22s ease}
+.callout:hover .go,.callout:focus-visible .go{
+  background:var(--navy); color:#fff; opacity:1; letter-spacing:1.6px}
+.callout:hover .go b{transform:translateX(9px)}
+.callout:hover .shot img{transform:scale(1.09)}
+.callout:hover .ctitle{color:#0d1733}
+.hero,.ds-hero{overflow:visible}
+@media (prefers-reduced-motion:reduce){
+  .callout,.callout .shot img,.callout .go b{transition:none}
+  .callout:hover{transform:none}
+}
+
+/* Resting: the photographs are navy, the same ink as the sphere.
+   Hover: colour floods in and the card springs forward and wobbles. */
+.callout{border-radius:20px}
+.callout .shot{position:relative;border-radius:0}
+.callout .shot img{filter:grayscale(1) contrast(1.06);
+  transition:filter .42s ease, transform .55s ease}
+.callout .shot::after{content:"";position:absolute;inset:0;background:#14234b;
+  mix-blend-mode:color;opacity:1;transition:opacity .42s ease;pointer-events:none}
+.callout .chip{color:#8e97a8;transition:color .35s ease}
+.callout .ctitle{transition:color .35s ease}
+
+.callout .go b{display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:50%;background:rgba(20,35,75,.07);
+  font-size:15px;transition:background .25s ease,color .25s ease,transform .25s ease}
+
+@keyframes springwobble{
+   0%  {transform:translate(0,0) scale(1) rotate(0deg)}
+  32%  {transform:translate(-7px,-18px) scale(1.14) rotate(-1.8deg)}
+  52%  {transform:translate(7px,-15px)  scale(1.10) rotate(1.6deg)}
+  70%  {transform:translate(-4px,-17px) scale(1.125) rotate(-.9deg)}
+  86%  {transform:translate(2px,-16px)  scale(1.115) rotate(.4deg)}
+ 100%  {transform:translate(0,-16px)    scale(1.12) rotate(0deg)}
+}
+.callout:hover,.callout:focus-visible{
+  animation:springwobble .72s cubic-bezier(.34,1.56,.64,1) forwards;
+  z-index:9;border-color:var(--navy);
+  box-shadow:0 34px 70px rgba(20,35,75,.32), 0 6px 14px rgba(20,35,75,.14);
+  outline:none}
+.callout:hover .shot::after,.callout:focus-visible .shot::after{opacity:0}
+.callout:hover .shot img,.callout:focus-visible .shot img{filter:none;transform:scale(1.06)}
+.callout:hover .chip,.callout:focus-visible .chip{color:#c2410c}
+.callout:hover .go b{background:#fff;color:var(--navy);transform:translateX(4px) scale(1.1)}
+
+/* A phone has no hover, so the photographs arrive in colour there */
+@media (hover:none){
+  .callout .shot::after{opacity:0}
+  .callout .shot img{filter:none}
+  .callout .chip{color:#c2410c}
+}
+@media (prefers-reduced-motion:reduce){
+  .callout:hover,.callout:focus-visible{animation:none;transform:translateY(-4px)}
+  .callout .shot img{transition:filter .3s ease}
+}
+
+/* ---- instrument panel: four readouts that drift, one that locks on ---- */
+.callout{border-radius:6px;border-width:1px;
+  translate:0 0; scale:1;
+  animation:drift 3.4s ease-in-out infinite;
+  transition:scale .44s cubic-bezier(.34,1.72,.5,1), box-shadow .3s ease,
+             border-color .22s ease, background .3s ease}
+.callout.tl{animation-delay:-.0s}
+.callout.tr{animation-delay:-.85s}
+.callout.bl{animation-delay:-1.7s}
+.callout.br{animation-delay:-2.55s}
+@keyframes drift{
+   0%{translate:0 0;      rotate:0deg}
+  25%{translate:7px -22px; rotate:1.1deg}
+  50%{translate:0 -30px;   rotate:0deg}
+  75%{translate:-7px -16px;rotate:-1.1deg}
+ 100%{translate:0 0;      rotate:0deg}}
+@keyframes lockon{0%{rotate:0deg}28%{rotate:-1.9deg}54%{rotate:1.5deg}78%{rotate:-.7deg}100%{rotate:0deg}}
+
+/* scan lines over the navy photographs */
+.callout .shot{border-radius:0}
+.callout .shot::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,rgba(255,255,255,.055) 0 1px,transparent 1px 3px);
+  opacity:1;transition:opacity .4s ease}
+.callout:hover .shot::before{opacity:.25}
+
+/* readout type */
+.callout .chip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:10px;letter-spacing:1.9px}
+.callout .go{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:10.5px;letter-spacing:1.6px}
+.callout .go b{border-radius:4px;width:30px;height:30px}
+
+/* targeting brackets snap in on hover */
+.callout::before,.callout::after{content:"";position:absolute;width:16px;height:16px;
+  z-index:6;pointer-events:none;opacity:0;transition:opacity .2s ease,inset .25s ease}
+.callout::before{top:8px;left:8px;border-top:2px solid var(--navy);border-left:2px solid var(--navy)}
+.callout::after{bottom:8px;right:8px;border-bottom:2px solid var(--navy);border-right:2px solid var(--navy)}
+.callout:hover::before,.callout:hover::after{opacity:.9}
+
+.callout:hover,.callout:focus-visible{
+  animation:drift 3.4s ease-in-out infinite, lockon .78s cubic-bezier(.34,1.56,.64,1);
+  scale:1.13; z-index:9; border-color:var(--navy); background:#fff;
+  box-shadow:0 0 0 1px rgba(20,35,75,.14), 0 30px 68px rgba(20,35,75,.34);
+  outline:none}
+
+@media (prefers-reduced-motion:reduce){
+  .callout,.callout:hover,.callout:focus-visible{animation:none}
+  .callout:hover{scale:1.05}
+}
+@media (hover:none){ .callout{animation-duration:4.4s} }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#" aria-label="Daniel Son"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 15 25 4l-7 20-4-8z"/><path d="M14 16 25 4"/></svg><span>DANIEL SON</span></a>
+</header>
+
+<div class="pagegrid" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+
+<main class="hero">
+  
+
+  <div class="stage">
+    <div class="col">
+      <a class="callout tl" href="./#research" target="_blank" rel="noopener">
+      <span class="shot"><img src="images/research.jpg" alt="Daniel beside the MHD thruster board at the science fair" loading="lazy"></span>
+      <span class="chip">First author &middot; ASME submission</span>
+      <span class="ctitle">Research</span>
+      <p>I have built the same thruster five times.</p>
+      <span class="go">Open this section <b>&rarr;</b></span>
+    </a>
+      <a class="callout bl" href="./#haegeum" target="_blank" rel="noopener">
+      <span class="shot"><img src="images/carnegie-hall.jpg" alt="Daniel performing haegeum on stage at Weill Recital Hall, Carnegie Hall" loading="lazy"></span>
+      <span class="chip">Solo at Carnegie Hall</span>
+      <span class="ctitle">Haegeum</span>
+      <p>Two strings, no fingerboard. Every note is my hand finding the pitch in midair.</p>
+      <span class="go">Open this section <b>&rarr;</b></span>
+    </a>
+    </div>
+    <div class="orb"><canvas id="sphere" width="1170" height="1170" aria-label="Rotating wireframe sphere"></canvas>
+      <a class="bigbtn orbbtn" href="./" target="_blank" rel="noopener"><span>Full Portfolio</span><b>&rarr;</b></a>
+    </div>
+    <div class="col">
+      <a class="callout tr" href="https://connectkeyfoundation.org/curiocrate" target="_blank" rel="noopener">
+      <span class="shot"><img src="images/ckf-curioworkshop.jpg" alt="CurioCrate student instructors running a hands-on science session" loading="lazy"></span>
+      <span class="chip">Co-founder &middot; 501(c)(3)</span>
+      <span class="ctitle">Connect Key Foundation</span>
+      <p>150+ volunteers, 50,000+ service hours. I still test the lessons myself.</p>
+      <span class="go">Open the CKF site <b>&nearr;</b></span>
+    </a>
+      <a class="callout br" href="./#freeflight" target="_blank" rel="noopener">
+      <span class="shot"><img src="images/freeflight-launch.jpg" alt="Launching an F1A glider off the towline at a competition" loading="lazy"></span>
+      <span class="chip">Team USA &middot; FAI Junior Worlds</span>
+      <span class="ctitle">Free Flight</span>
+      <p>After I release the glider, nobody controls it.</p>
+      <span class="go">Open this section <b>&rarr;</b></span>
+    </a>
+    </div>
+  </div>
+
+  <div class="gotoall">
+    <p>Research, CKF, flying, music, art, service &mdash; ten sections</p>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="slogan">Daniel Son<br>Physics<small>Cerritos, California</small></div>
+    <div class="alsoline">
+      <p>Also: <a href="./#ckf" target="_blank" rel="noopener">CKF</a>, <a href="./#cap" target="_blank" rel="noopener">Civil Air Patrol</a>, <a href="./#scioly" target="_blank" rel="noopener">Science Olympiad</a>, <a href="./#art" target="_blank" rel="noopener">Art</a>, <a href="./#csclub" target="_blank" rel="noopener">CS Club</a>, <a href="./#yg" target="_blank" rel="noopener">Youth &amp; Government</a> and <a href="./#church" target="_blank" rel="noopener">church</a>.</p>
+      <p><a href="https://connectkeyfoundation.org/curiocrate" target="_blank" rel="noopener">connectkeyfoundation.org</a> &nbsp;&middot;&nbsp; <a href="https://www.youtube.com/@danielson9007" target="_blank" rel="noopener">youtube.com/@danielson9007</a></p>
+    </div>
+  </div>
+</main>
+
+
+<script>
+(function(){
+  var c=document.getElementById('sphere'),g=c.getContext('2d');
+  var W=c.width,H=c.height,R=W*0.40,NU=72,NV=144;
+  var NAVY='20,35,75';
+  function radius(th,ph,t){
+    return 1
+      +0.085*Math.sin(3*th+ph*1.0+t*0.9)
+      +0.055*Math.sin(5*th-ph*2.0+t*0.6)
+      +0.045*Math.sin(2*ph+th*4.0-t*0.7)
+      +0.030*Math.sin(7*th+t*1.3);
+  }
+  var P=new Array((NU+1)*NV);
+  function frame(ms){
+    var t=ms/1000,ry=t*0.22,rx=0.42,cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);
+    for(var i=0;i<=NU;i++){
+      var th=Math.PI*i/NU,st=Math.sin(th),ct=Math.cos(th);
+      for(var j=0;j<NV;j++){
+        var ph=2*Math.PI*j/NV+th*0.9; // twist
+        var r=R*radius(th,ph,t);
+        var x=r*st*Math.cos(ph),y=r*ct,z=r*st*Math.sin(ph);
+        var x1=x*cy+z*sy,z1=-x*sy+z*cy;
+        var y2=y*cx-z1*sx,z2=y*sx+z1*cx;
+        P[i*NV+j]=[W/2+x1,H/2+y2,z2];
+      }
+    }
+    g.clearRect(0,0,W,H);
+    g.lineWidth=0.8;
+    for(var pass=0;pass<2;pass++){
+      g.beginPath();
+      for(var i=0;i<NU;i++){
+        for(var j=0;j<NV;j++){
+          var a=P[i*NV+j],b=P[i*NV+(j+1)%NV],d=P[(i+1)*NV+j],e=P[(i+1)*NV+(j+1)%NV];
+          var front=(a[2]+e[2])>0;
+          if((pass===0)===front) continue;
+          g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);
+          g.moveTo(a[0],a[1]);g.lineTo(d[0],d[1]);
+          g.moveTo(a[0],a[1]);g.lineTo(e[0],e[1]);
+        }
+      }
+      g.strokeStyle=pass===0?'rgba('+NAVY+',0.22)':'rgba('+NAVY+',0.92)';
+      g.stroke();
+    }
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(frame);
+})();
+</script>
+
+
+</body>
+</html>
