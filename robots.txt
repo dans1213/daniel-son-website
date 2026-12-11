@@ -1,0 +1,5 @@
+# Honoured only at the domain root. Kept here so it travels with the site
+# if it ever moves to a domain of its own; the noindex meta tag in the
+# pages is what keeps this project page out of search today.
+User-agent: *
+Disallow: /
